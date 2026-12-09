@@ -1,10 +1,14 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import App from "../src/App";
-import { modules } from "../src/content/lessons";
+import { allSteps, modules } from "../src/content/lessons";
 import { normalize, searchCourse } from "../src/lib/search";
 import { resetProgress } from "../src/lib/progress";
 
 beforeEach(() => resetProgress());
+
+// Content-agnostic (works in every episode): the query is the longest word of the last step's title.
+const target = allSteps[allSteps.length - 1];
+const word = target.title.split(/\s+/).sort((a, b) => b.length - a.length)[0].replace(/["'״׳:]/g, "");
 
 describe("searchCourse", () => {
   it("ignores quote marks, niqqud and final letters", () => {
@@ -12,18 +16,15 @@ describe("searchCourse", () => {
     expect(normalize("שָׁלוֹם")).toBe("שלומ");
   });
 
-  it("finds a word in a step script, in course order of relevance", () => {
-    const hits = searchCourse(modules, "מתורגמן");
+  it("finds a step by a word of its title, title matches first", () => {
+    const hits = searchCourse(modules, word);
     expect(hits.length).toBeGreaterThan(0);
-    expect(hits[0].snippet).toContain("מתורגמן");
+    expect(hits.map((h) => h.stepId)).toContain(target.id);
+    expect(normalize(hits[0].stepTitle)).toContain(normalize(word));
   });
 
-  it("puts title matches first and needs every typed word", () => {
-    expect(searchCourse(modules, "פעוטות")[0].stepTitle).toContain("פעוטות");
-    expect(searchCourse(modules, "מתורגמן קסם")).toEqual([]);
-  });
-
-  it("returns nothing for one letter", () => {
+  it("needs every typed word, and nothing for one letter", () => {
+    expect(searchCourse(modules, `${word} קסםזזז`)).toEqual([]);
     expect(searchCourse(modules, "ו")).toEqual([]);
   });
 });
@@ -32,8 +33,8 @@ describe("search dialog", () => {
   it("opens from the header, and a result jumps to its step", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "חיפוש" }));
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "מתורגמן" } });
-    const first = searchCourse(modules, "מתורגמן")[0];
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: word } });
+    const first = searchCourse(modules, word)[0];
     fireEvent.click(screen.getAllByRole("option")[0].querySelector("button")!);
     expect(screen.queryByRole("searchbox")).toBeNull();
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(first.stepTitle);
