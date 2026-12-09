@@ -299,6 +299,15 @@ export default function App({ welcome = false }: AppProps) {
                 <Icon name={player.avatar ? "eye-off" : "eye"} className="h-4 w-4" />
                 {player.avatar ? t("avatarHide") : t("avatarShow")}
               </button>
+              <button
+                type="button"
+                onClick={() => setSearch(true)}
+                title={`${t("searchCourse")} (Ctrl+K)`}
+                className="mt-3 hidden w-full items-center justify-center gap-2 rounded-2xl border border-[var(--line)] bg-white px-3 py-2.5 text-sm font-semibold text-[var(--brand)] hover:bg-[var(--brand-50)] xl:flex"
+              >
+                <Icon name="search" className="h-4 w-4" />
+                {t("searchCourse")}
+              </button>
             </div>
             <main id="main" className="flex min-w-0 flex-col gap-2 xl:col-start-2 xl:row-start-1">
               <ProcessStepper modules={modules} currentId={step.id} done={done} onSelect={select} focusTitle={navigated} />
