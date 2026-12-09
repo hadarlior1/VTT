@@ -105,15 +105,15 @@ describe("App", () => {
     const video = container.querySelector("video")!;
     fireEvent.error(video);
     expect(container.querySelector("video")).toBeNull();
-    expect(screen.getByAltText("מנחת ההדרכה, EPR")).toBeInTheDocument();
+    expect(screen.getByAltText("צפריר, EPR")).toBeInTheDocument();
     expect(screen.getByTestId("transcript")).toHaveTextContent(findStep("0.1")!.step.script);
   });
 
   it("swaps the still avatar for the video once the clip has data", () => {
     const { container } = render(<App />);
-    expect(screen.getByAltText("מנחת ההדרכה, EPR")).toBeInTheDocument();
+    expect(screen.getByAltText("צפריר, EPR")).toBeInTheDocument();
     fireEvent.loadedData(container.querySelector("video")!);
-    expect(screen.queryByAltText("מנחת ההדרכה, EPR")).toBeNull();
+    expect(screen.queryByAltText("צפריר, EPR")).toBeNull();
     expect(container.querySelector("video")).not.toHaveClass("hidden");
   });
 

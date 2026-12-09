@@ -10,7 +10,7 @@ export const modulesEn: EnModule[] = [
       {
         id: "0.1",
         title: "Introduction",
-        script: "Hello, I will guide you through treatment planning and assessment committees in the welfare system. These committees help social workers build an intervention plan for children at risk and their families. We start with the central screen of all committees, and then go through the five stages of a committee: general information gathering, individual information gathering, preparing and scheduling the discussion, managing the discussion, and implementation follow-up. You can replay an explanation or move on at any time.",
+        script: "Hello, my name is Tzafrir, and I will guide you through treatment planning and assessment committees. These are multi-professional committees that help social workers make significant decisions about children at risk and their families, for example before an out-of-home placement, and build an agreed treatment plan. We start with the central committees screen, and then go through the five stages: general information, individual information, preparing and scheduling the discussion, managing the discussion, and implementation follow-up.",
       },
     ],
   },
@@ -43,7 +43,12 @@ export const modulesEn: EnModule[] = [
       {
         id: "1.5",
         title: "The five committee stages",
-        script: "Inside the committee, on the right, are the five work stages: general information gathering, individual information gathering, preparing and scheduling the discussion, managing the discussion, and implementation follow-up. The active stage is marked in yellow, and each stage has several tabs. At the top you see the committee number, the family, the discussion type, and the social worker, supervisor and chair.",
+        script: "Inside the committee, on the right, are the five work stages: general information gathering, individual information gathering, preparing and scheduling the discussion, managing the discussion, and implementation follow-up. The active stage is marked in yellow, and each stage has several tabs. The family's social worker fills in the information gathering, the committee chair manages the discussion, and the social worker does the follow-up.",
+      },
+      {
+        id: "1.6",
+        title: "Discussion type and composition",
+        script: "The committee header also shows the discussion type and its composition. A first discussion starts the process, usually followed by a follow-up discussion once a year. A continuation discussion is set when a discussion did not reach a treatment plan, usually within about two weeks, and an emergency discussion can be convened at any time. A regular composition includes the chair, the supervisor, the case social worker, the education representative, the parents and the children. An extended composition adds further participants.",
       },
     ],
   },
@@ -55,33 +60,33 @@ export const modulesEn: EnModule[] = [
       {
         id: "2.1",
         title: "Parents and other adults",
-        script: "The Parents/Main Caregivers and Other Adults tab shows the parents listed in the case. The pencil button opens the family member's details to view and edit. To add an adult who acts as a parent or caregiver for the children, click \"הוסף מבוגר\" (Add Adult). For each adult, state below, under Additional Details, whether they live in the household.",
+        script: "In the Parents/Main Caregivers and Other Adults tab, the parents in the case are added automatically. The pencil button opens the case's own family member form, so a change there also changes the case. To add an adult who cares for the children, for example a parent from another case, click Add Adult. They are added to the committee only, not to the case. For each adult, state below, under Additional Details, whether they live in the household, and if not, where.",
       },
       {
         id: "2.2",
         title: "Children",
-        script: "The Children tab shows all the children in the case, adults included. For each child brought to the discussion click \"הוסף לדיון\" (Add to Discussion), and their row is highlighted. Remove from Discussion takes them out, and Define Parents sets each child's biological parents. Under In a Setting, state where the child is, and give the setting's details below. A child who is not in the case is added with Add Child.",
+        script: "The Children tab shows the case's children, adults included. For each child brought to the discussion click Add to Discussion, and their row is highlighted. In Define Parents, check who each child's parents are, as this matters for the reports. Under In a Setting, state where the child is, including settings outside welfare, such as a regular class or a boarding school. Add Child lets you add a child from another case, from the authority, or even an unborn child.",
       },
       {
         id: "2.3",
         title: "Family description",
-        script: "In the Family Description tab you fill in four fields: family composition and structure, family relationships, financial situation, and home environment. The question mark next to each field shows the ministry's requirements, and the double arrow opens the field in a wide window that is easy to write in. When you finish, click Save.",
+        script: "In the Family Description tab you fill in four fields: family composition and structure, family relationships, financial situation, and home environment. The question mark next to each field shows the ministry's requirements, and the double arrow opens the field in a wide window with the requirements beside it. A green bar beside a field means you have not written in it yet. When you finish, click Save.",
       },
       {
         id: "2.4",
         title: "Assessment",
-        script: "The Assessment tab shows the concerns from the family's latest approved assessment, for viewing only. To change them, go to the assessment in the client file. Below, under Main Strengths, choose each adult or child and tick the strengths they have.",
+        script: "The Assessment tab shows the concerns, meaning the problems, from the latest approved assessment in the case, for viewing only. Double-clicking takes you to the assessment in the client file, where it is changed. The committee also wants to know the family members' strengths, so below, under Main Strengths, choose each adult or child brought to the discussion and tick the strengths they have. You don't have to tick everything.",
         tip: "Assessment data is changed only from the client file.",
       },
       {
         id: "2.5",
         title: "Services given to the family",
-        script: "The Services Given to the Family tab lists the services and payments the family received in recent years. Below, add Other Help Given to the Family, for the parents or the children, and write the history of therapeutic intervention with the family.",
+        script: "The Services Given to the Family tab gathers in one table the services the family received in recent years, such as day centres, support services, placements and aid. Below, under Other Help Given to the Family, add help that is not in the table, for example couples therapy or a donation, and write the history of therapeutic intervention with the family.",
       },
       {
         id: "2.6",
         title: "Side buttons",
-        script: "On the left are buttons for the information-gathering stages: Update Information Sources, Contact Details for the family members, Supervisor / Chair Comments, where all the comments on the fields are shown together, Approve Report, and Additional Comments.",
+        script: "On the left are buttons for the information stages: Update Information Sources, such as the day centre, the psychologist or the parents, Contact Details taken from the case, Supervisor / Chair Comments, Approve Report, and Additional Comments. A check mark on a tab means you have worked in it, not that you finished it.",
       },
     ],
   },
@@ -104,7 +109,7 @@ export const modulesEn: EnModule[] = [
       {
         id: "3.3",
         title: "Parents' and child's positions",
-        script: "In the Positions of the Parents and Child tab, state at the top each parent's position on holding the discussion, for example Agrees. Below, write the parents' position on the report's content, once for all the children, and the child's position for each child separately, including whether the child's position was heard.",
+        script: "In the Positions of the Parents and Child tab, state at the top each parent's position on holding the discussion: agrees, undecided or objects. Below, write the parents' position on the report's content, once for all the children, and the child's position for each child separately, including whether the child's position was heard.",
       },
       {
         id: "3.4",
@@ -114,7 +119,7 @@ export const modulesEn: EnModule[] = [
       {
         id: "3.5",
         title: "Sending for approval",
-        script: "When information gathering is done, the social worker sends the discussion for the supervisor's approval. The supervisor receives a task to check and approve the discussion, and the report is approved with the Approve Report button.",
+        script: "When general and individual information gathering is done, the social worker sends the discussion for the supervisor's approval, and the supervisor gets a task saying the social report is ready. The supervisor checks the assessment, the wording and the sources, and approves with Approve Report. After approval the social report is presented to the family. It can be produced for all the children or for one, choosing which parts not to print.",
       },
     ],
   },
@@ -126,7 +131,7 @@ export const modulesEn: EnModule[] = [
       {
         id: "4.1",
         title: "The discussion date",
-        script: "At the top of the stage you see the date set for the discussion and its start and end times. The date is set with the Set Discussion Date button on the left.",
+        script: "At the top of the stage you see the date set for the discussion and its start and end times. The date is set with the Set Discussion Date button on the left, or through the Committee Diary on the central screen, which also shows each committee's invitees.",
       },
       {
         id: "4.2",
@@ -141,7 +146,7 @@ export const modulesEn: EnModule[] = [
       {
         id: "4.4",
         title: "Invited family members",
-        script: "In the Recommended for Invitation / Invited tab, the family members are shown at the top. For each one, mark whether they are invited, and if not, choose the reason. For invitees you can enter an email and phone number to send them an invitation.",
+        script: "In the Recommended for Invitation / Invited tab, the family members are shown at the top. For each one, mark whether they are invited, and if not, choose the reason. A child aged 12 or over should attend unless there is a reason. For invitees you can enter an email and phone number, and send an invitation by letter, email or text message.",
       },
       {
         id: "4.5",
@@ -178,12 +183,12 @@ export const modulesEn: EnModule[] = [
       {
         id: "5.4",
         title: "Goals and concerns",
-        script: "In the Treatment Plan tab the committee builds the plan. On the left are the concerns from the latest assessment, and the Add Concern button adds more. On the right you write the goals and whom each goal is for.",
+        script: "In the Treatment Plan tab the committee builds the plan, much like the intervention plan in the case. It opens from the latest approved assessment: on the left are the concerns, and the Add Concern button adds more. On the right you write the goals and whom each goal is for.",
       },
       {
         id: "5.5",
         title: "The plan's steps",
-        script: "Under the plan's steps you enter, for each step, the task, target date, task type, offered service, for whom and who is responsible. When needed, Add Alternative adds an alternative to the step. If the court must be approached, click Court Referral Needed, and a task opens that appears as one of the plan's steps.",
+        script: "Under the plan's steps you enter, for each step, the task, target date, task type, offered service, for whom and who is responsible. The plan cannot be changed without reconvening the committee, so it is important to set alternatives now, with Add Alternative. If the court must be approached, click Court Referral Needed, and a task opens that appears as one of the plan's steps.",
       },
       {
         id: "5.6",
@@ -211,7 +216,7 @@ export const modulesEn: EnModule[] = [
       {
         id: "6.2",
         title: "Follow-up summary",
-        script: "Below, state whether a follow-up discussion is needed, choose the follow-up summary, and write comments on carrying out the treatment plan and changes since the previous discussion.",
+        script: "Below, state whether a follow-up discussion is needed, choose the follow-up summary, and write comments on carrying out the treatment plan and changes since the previous discussion. When all is well, a follow-up discussion is held a year after the previous one.",
       },
       {
         id: "6.3",

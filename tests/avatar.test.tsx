@@ -54,7 +54,7 @@ describe("AvatarPanel playback order", () => {
     });
     const { container } = render(<AvatarPanel step={step} narrate />);
     fireEvent.error(container.querySelector("video")!);
-    expect(screen.getByAltText("מנחת ההדרכה, EPR")).toHaveAttribute("data-speaking", "true");
+    expect(screen.getByAltText("צפריר, EPR")).toHaveAttribute("data-speaking", "true");
   });
 
   it("moves the mouth with the voice level", () => {
