@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import AvatarPanel from "../src/components/AvatarPanel";
 import * as narration from "../src/lib/narration";
 
-const step = { id: "1.3", title: "קוד אימות", script: "עכשיו יישלח אליכם קוד אימות" };
+const step = { id: "2.3", title: "קוד אימות", script: "עכשיו יישלח אליכם קוד אימות" };
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -16,7 +16,7 @@ describe("AvatarPanel playback order", () => {
     expect(onIntro).toHaveBeenLastCalledWith(true);
     fireEvent.ended(container.querySelector("video")!);
 
-    expect(container.querySelector("video")!.getAttribute("src")).toBe("/avatar/1.3.mp4");
+    expect(container.querySelector("video")!.getAttribute("src")).toBe("/avatar/2.3.mp4");
     expect(onIntro).toHaveBeenLastCalledWith(false);
     expect(speak).not.toHaveBeenCalled();
     fireEvent.error(container.querySelector("video")!);

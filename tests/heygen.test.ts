@@ -5,7 +5,7 @@ describe("heygen video list", () => {
   it("has the welcome 0.1 + one intro per module", () => {
     expect(heygenVideos(modules).map((v) => v.file)).toEqual([
       "0.1.mp4",
-      ...modules.slice(1).map((m) => `m${m.id}.mp4`),
+      ...modules.filter((m) => m.intro).map((m) => `m${m.id}.mp4`),
     ]);
   });
 
@@ -23,7 +23,7 @@ describe("renderHeygenMarkdown", () => {
       expect(md).toContain(`\`${v.file}\``);
       expect(md).toContain(`> ${v.script}`);
     });
-    expect(md.match(/≈ \d+ שניות/g)).toHaveLength(modules.length);
+    expect(md.match(/≈ \d+ שניות/g)).toHaveLength(1 + modules.filter((m) => m.intro).length);
   });
 
   it("keeps multi-line scripts inside the quote", () => {

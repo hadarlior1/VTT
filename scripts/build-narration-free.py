@@ -20,6 +20,8 @@ OUT = ROOT / "public" / "narration"
 
 # Spoken forms for abbreviations the voice reads letter by letter (captions keep the screen text).
 SPOKEN = {
+    "\"ו. תכנון טיפול\"": "\"וָו, תכנון טיפול\"",
+    "פרוט": "פירוט",
     "ה.ק.": "הוראת קבע",
     "כ. אשראי": "כרטיס אשראי",
     'מס"ב': "מַסָּב",

@@ -24,9 +24,9 @@ describe("process stepper", () => {
 
   it("jumps between steps of the current topic", () => {
     render(<App />);
-    fireEvent.click(within(screen.getByTestId("process-stepper")).getByRole("button", { name: new RegExp(modules[1].title) }));
-    fireEvent.click(within(screen.getByTestId("step-dots")).getByRole("button", { name: /^שלב 2\.3/ }));
-    expect(title()).toHaveTextContent(allSteps.find((s) => s.id === "1.3")!.title);
+    fireEvent.click(within(screen.getByTestId("process-stepper")).getByRole("button", { name: new RegExp(modules[2].title) }));
+    fireEvent.click(within(screen.getByTestId("step-dots")).getByRole("button", { name: /^שלב 3\.3/ }));
+    expect(title()).toHaveTextContent(allSteps.find((s) => s.id === "2.3")!.title);
   });
 
   it("previous and next buttons in the player move between screens", () => {
