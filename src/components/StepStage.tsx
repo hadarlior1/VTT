@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import type { Module, Step } from "../content/types";
+import type { Frame, Module, Step } from "../content/types";
 import { screenUrl } from "../lib/media";
 import KaraokeText from "./KaraokeText";
 import { sentenceRange } from "../lib/words";
@@ -121,8 +121,32 @@ function useZoom(step: Step, enabled: boolean, frameRef: React.RefObject<HTMLDiv
 }
 
 
-export default function StepStage({ module, step, presenter }: Props) {
+// Which screen of the step is shown: its own, or the last frame whose word was reached.
+// Moves forward with the narration, back to the start when the step is played again.
+function useFrame(frames: Frame[] | undefined, activeWord: number): Frame | null {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (!frames?.length || activeWord < 0) return;
+    let i = 0;
+    frames.forEach((f, k) => {
+      if (f.at <= activeWord) i = k + 1;
+    });
+    setIndex(i);
+  }, [frames, activeWord]);
+  useEffect(() => {
+    // Preload the step's frame images so switching is instant.
+    frames?.forEach((f) => {
+      if (!f.video && typeof Image !== "undefined") new Image().src = screenUrl(f.src);
+    });
+  }, [frames]);
+  return index > 0 && frames ? frames[index - 1] : null;
+}
+
+export default function StepStage({ module, step: baseStep, presenter, activeWord = -1 }: Props) {
   const t = useT();
+  const frame = useFrame(baseStep.frames, activeWord);
+  const step: Step = frame ? { ...baseStep, highlight: frame.highlight } : baseStep;
+  const src = frame ? (frame.video ? `/screens/${frame.src}.mp4` : screenUrl(frame.src)) : screenUrl(step.id);
   const [failed, setFailed] = useState<string | null>(null);
   const [loaded, setLoaded] = useState<string | null>(null);
   const showImage = failed !== step.id;
@@ -148,19 +172,36 @@ export default function StepStage({ module, step, presenter }: Props) {
             {/* Zoomed: a scroll box opened on the marked area, so the rest can be reached by scrolling or dragging. */}
             <div ref={panRef} dir="ltr" className={zoom ? "pan-box absolute inset-0 overflow-auto overscroll-contain" : "contents"}>
             <div className="relative" style={zoom ? { width: zoom.w } : undefined}>
-              <img
-                key={step.id}
-                data-role="screen"
-                src={screenUrl(step.id)}
-                alt={`${t("screenshot")}: ${step.title}`}
-                className={`block w-full ${loaded === step.id ? "" : "invisible"}`}
-                onLoad={(e) => {
-                  setLoaded(step.id);
-                  const im = e.currentTarget;
-                  if (im.naturalHeight) setRatio(im.naturalWidth / im.naturalHeight);
-                }}
-                onError={() => setFailed(step.id)}
-              />
+              {frame?.video ? (
+                <video
+                  key={src}
+                  data-role="screen"
+                  src={src}
+                  aria-label={`${t("screenshot")}: ${step.title}`}
+                  className="block w-full"
+                  autoPlay
+                  muted
+                  playsInline
+                  onLoadedMetadata={(e) => {
+                    const v = e.currentTarget;
+                    if (v.videoHeight) setRatio(v.videoWidth / v.videoHeight);
+                  }}
+                />
+              ) : (
+                <img
+                  key={src}
+                  data-role="screen"
+                  src={src}
+                  alt={`${t("screenshot")}: ${step.title}`}
+                  className={`block w-full ${loaded === step.id || frame ? "" : "invisible"}`}
+                  onLoad={(e) => {
+                    setLoaded(step.id);
+                    const im = e.currentTarget;
+                    if (im.naturalHeight) setRatio(im.naturalWidth / im.naturalHeight);
+                  }}
+                  onError={() => !frame && setFailed(step.id)}
+                />
+              )}
               <HighlightRing step={step} />
             </div>
             </div>

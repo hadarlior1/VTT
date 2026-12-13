@@ -59,6 +59,22 @@ describe("guided flow", () => {
     window.location.hash = "";
   });
 
+  it("switches to a step's later screens as the narration reaches them", () => {
+    const step = allSteps.find((s) => s.frames?.length)!;
+    const [m, n] = step.id.split(".");
+    window.location.hash = `#/${Number(m) + 1}.${n}`;
+    const { container } = render(<App />);
+    startNarration(container);
+    const screen0 = () => container.querySelector("[data-role=screen]")!.getAttribute("src");
+    expect(screen0()).toBe(`/screens/${step.id}.jpg`);
+    const f = step.frames![0];
+    act(() => handlers.onWord?.(f.at));
+    expect(screen0()).toBe(f.video ? `/screens/${f.src}.mp4` : `/screens/${f.src}.jpg`);
+    act(() => handlers.onWord?.(0));
+    expect(screen0()).toBe(`/screens/${step.id}.jpg`);
+    window.location.hash = "";
+  });
+
   it("does not advance when narration was stopped, or when auto mode is off", () => {
     const { container } = render(<App />);
     startNarration(container);

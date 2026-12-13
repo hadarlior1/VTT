@@ -315,6 +315,7 @@ export default function App({ welcome = false }: AppProps) {
                 key={`${step.id}-${lang}`}
                 module={module}
                 step={step}
+                activeWord={activeWord}
               />
               {/* A separate window under the screenshot: subtitles + tip/warning + player controls. */}
               <section className={`caption-card relative rounded-2xl border border-[var(--line)] bg-white px-3 pt-2 pb-1.5 ${player.avatar ? "max-md:pe-20 md:pe-44" : ""}`}>
