@@ -380,7 +380,7 @@ export default function App({ welcome = false }: AppProps) {
         {quizFor && (
           <Quiz
             moduleId={quizFor}
-            moduleTitle={module.title}
+            moduleTitle={modules.find((m) => m.id === quizFor)?.title ?? module.title}
             onDone={() => {
               setQuizFor(null);
               advance();
