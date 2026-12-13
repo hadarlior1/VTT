@@ -21,7 +21,7 @@ export const modulesEn: EnModule[] = [
       {
         id: "1.1",
         title: "Preliminary checks",
-        script: "Before opening a committee, it is recommended to check that the children brought to the discussion have a need recorded in the case, and that the case was transmitted to the ministry successfully. To open the committee, go to the client file, to the \"ו. תכנון טיפול\" (Treatment Planning) tab. In this tab you can search by values in the filter fields to view the committees opened for the family in the past.",
+        script: "Before opening a committee, it is recommended to check that the children brought to the discussion have a need recorded in the case, and that the case was transmitted to the ministry successfully. To open the committee, go to the client file, to the Treatment Planning Committee tab. In this tab you can search by values in the filter fields to view the committees opened for the family in the past.",
       },
       {
         id: "1.2",
@@ -75,7 +75,7 @@ export const modulesEn: EnModule[] = [
       {
         id: "3.2",
         title: "Parental functioning",
-        script: "Fill in the functioning of the head of the family and their partner in the case towards all the children. If there is another biological parent, choose their child, and a dedicated field opens at the bottom of the screen for that parent's functioning. These fields are filled in only once for all the children, not for each child separately.",
+        script: "Fill in the functioning of the head of the family and their partner in the case towards all the children. These fields are filled in only once for all the children, not for each child separately. Note: the window at the bottom opens only if the committee has another adult who is not in the case and is defined as the biological parent of one of the children in the Children tab of the General Information stage.",
       },
       {
         id: "3.3",
@@ -144,7 +144,7 @@ export const modulesEn: EnModule[] = [
       {
         id: "5.1",
         title: "The invitees",
-        script: "The Invitees tab shows all the family members and professionals who were invited, and you can add people to the list yourself. For each one, state in the Took Part column whether they took part, and if not, why. Also, in the Consent to the Treatment Plan column click Choose Reason, and if there is a reservation or objection, describe it.",
+        script: "The Invitees tab shows all the family members and professionals who were invited, and you can add people to the list yourself. For each one, state in the Took Part column whether they took part, and if not, why. Also, in the Consent to the Treatment Plan column click Choose Reason, and if there is a reservation or objection, describe it. This tab also has the Confidentiality Form, which you can print before the committee, and the Manual Report, which you can print before the committee and fill in by hand during it.",
       },
       {
         id: "5.2",
@@ -154,7 +154,7 @@ export const modulesEn: EnModule[] = [
       {
         id: "5.3",
         title: "The toddlers committee's decision",
-        script: "If a Toddlers at Risk Law committee was held for a toddler during the discussion, record its decision in the Toddlers at Risk Law tab: choose the child's name and fill in the decision.",
+        script: "If a Toddlers at Risk Law committee was held for a toddler under 3 during the discussion, record its decision in the Toddlers at Risk Law tab: choose the child's name and fill in the decision.",
       },
       {
         id: "5.4",
@@ -164,7 +164,7 @@ export const modulesEn: EnModule[] = [
       {
         id: "5.5",
         title: "Follow-up date",
-        script: "When the plan is built, state at the bottom of the screen whether any exceptional events occurred, and comments if any, and then the chair sets the follow-up date for the treatment plan. Double-clicking the field locks the plan against changes, sends the social worker a future task to follow up in three months, and transmits the plan to the Ministry of Welfare.",
+        script: "When the plan is built, state at the bottom of the screen whether any exceptional events occurred, and comments if any. Then the chair sets the follow-up date for the treatment plan. Double-clicking that field locks the plan against changes, enters a follow-up date three months ahead, sends the social worker a future task, and transmits the plan to the Ministry of Welfare.",
         warning: "After the follow-up date is set, the plan is locked against changes.",
       },
     ],

@@ -11,7 +11,7 @@ export const quiz: Record<string, QuizQuestion[]> = {
   "1": [
     {
       source: "1.1",
-      he: { q: "איפה פותחים ועדה חדשה?", options: ["בתיק הלקוח, בלשונית \"ו. תכנון טיפול\"", "במסך המרכזי של הוועדות", "ביומן הוועדות"], explain: "פותחים ועדה מתוך תיק הלקוח, בלשונית \"ו. תכנון טיפול\"." },
+      he: { q: "איפה פותחים ועדה חדשה?", options: ["בתיק הלקוח, בלשונית \"ועדת תכנון טיפול\"", "במסך המרכזי של הוועדות", "ביומן הוועדות"], explain: "פותחים ועדה מתוך תיק הלקוח, בלשונית \"ועדת תכנון טיפול\"." },
       en: { q: "Where do you open a new committee?", options: ["In the client file, in the Treatment Planning tab", "In the central committees screen", "In the committee diary"], explain: "A committee is opened from the client file, in the Treatment Planning tab." },
       answer: 0,
     },
