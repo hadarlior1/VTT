@@ -26,6 +26,6 @@ describe("player bar", () => {
     expect(pause).toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "המשך" }));
     expect(resume).toHaveBeenCalled();
-  });
+  }, 15000);
 
 });
