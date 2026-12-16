@@ -17,3 +17,20 @@ poto
 /קריינות
 /*.docx
 __pycache__/
+
+# ===== Secrets / API keys - never commit =====
+.env
+.env.*
+!.env.example
+*.env
+.dev.vars
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+*secret*
+*credentials*
+*apikey*
+*api_key*
+*api-key*
